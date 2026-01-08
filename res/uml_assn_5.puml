@@ -1,0 +1,755 @@
+@startuml
+class calendar.helper.CloseDetectingOutputStream {
+- boolean closed
++ void close()
++ boolean isClosed()
+}
+
+
+class MainTest {
++ void testMainClassConstructor()
++ void testMain()
++ void testMain2()
++ void testInvalidFilePrintsError()
++ void testMainWithWrongArgumentsPrintsUsage1()
+- void testMainWithWrongArguments(String)
+}
+
+enum calendar.parser.querystates.MiscellaneousQueryState {
++  EXPORT
++  CAL
++  SHOW
++  STATUS
++  USE
++  EXIT
+- QueryType finalFor
++ boolean canEndQuery(QueryType)
+}
+
+
+interface calendar.model.MultipleCalendar {
+~ void createCalendar(String,String)
+~ void useCalendar(String)
+~ void editCalendarProperty(String,String,String)
+~ String getCurrentCalendarName()
+~ Set<String> getAllCalendarNames()
+~ void copyEvent(String,String,String,String)
+~ void copyEventsOnDate(String,String,String)
+~ void copyEventsBetweenDates(String,String,String,String)
+~ void createEvent(Event)
+~ void createEvent(Event,String,String,String)
+~ String printEvents(String,String)
+~ String printEvents(String)
+~ String getUserStatus(String)
+~ void editSingleEvent(String,String,String,String,String)
+~ void editFutureEvents(String,String,String,String)
+~ void editSeriesEvents(String,String,String,String)
+~ ZoneId getCurrentCalendarTimezone()
+~ Set<Event> getEvents()
+}
+
+class CalendarRunner {
++ {static} void main(String[])
+- {static} Reader getInputSourceFromArgs(String[])
+}
+
+class calendar.parser.QueryParserImpl {
+- Stream<String> tokenize(String)
++ ParserContext execute(String)
+}
+
+class calendar.view.CalendarViewTest {
+~ CloseDetectingOutputStream outputStream
+~ CalendarView view
++ void setUp()
++ void testPublish()
++ void testOutputStreamClosesAfterClose()
+}
+
+
+enum calendar.parser.querystates.CreateQueryState {
++  CREATE
++  REPEATS
++  WEEKDAYS
++  FOR
++  UNTIL
++  N_REPEATS
++ boolean canEndQuery(QueryType)
+}
+
+
+interface calendar.export.CalendarExporter {
+~ String export(Set<Event>,String)
+}
+
+class calendar.model.EventTest {
++ void testBuilder()
++ void testIsAllDayEvent()
++ void testEndTimeBeforeStartTimeThrowsException()
++ void testNullArgumentsThrowException()
++ void testInvalidSubjectThrowsException()
++ void testInvalidDatesThrowException()
++ void testInvalidDateTimesThrowException()
++ void testEventsEquality()
++ void testHashCode()
++ void testToString()
++ void testToStringForMinimalEvent()
+}
+
+interface calendar.model.TimezoneAwareCalendarModel {
+~ String getName()
+~ void setName(String)
+~ ZoneId getTimezone()
+~ void setTimezone(String)
+~ Set<Event> getEvents()
+}
+
+class calendar.model.CalendarModelPrintEventTest {
++ void testPrintOnDate()
++ void testPrintForRange()
++ void testPrintForDateWithNoEvents()
++ void testPrintForRangeWithNoEvents()
+}
+
+interface calendar.controller.CalendarController {
+~ void run()
+}
+
+class calendar.model.MultipleCalendarImpl {
+- Map<String,TimezoneAwareCalendarModel> calendars
+- TimezoneAwareCalendarModel currentCalendar
+- {static} DateTimeFormatter DATE_TIME_FORMATTER
+- {static} DateTimeFormatter DATE_FORMATTER
++ void createCalendar(String,String)
++ void useCalendar(String)
++ void editCalendarProperty(String,String,String)
++ String getCurrentCalendarName()
++ Set<String> getAllCalendarNames()
++ void copyEvent(String,String,String,String)
++ void copyEventsOnDate(String,String,String)
++ void copyEventsBetweenDates(String,String,String,String)
++ void createEvent(Event)
++ void createEvent(Event,String,String,String)
++ String printEvents(String,String)
++ String printEvents(String)
++ String getUserStatus(String)
++ void editSingleEvent(String,String,String,String,String)
++ void editFutureEvents(String,String,String,String)
++ void editSeriesEvents(String,String,String,String)
+- TimezoneAwareCalendarModel getCalendar(String)
+- void renameCalendar(String,String,TimezoneAwareCalendarModel)
+- LocalDateTime parseDateTime(String)
+- LocalDate parseDate(String)
+- List<Event> findEventBySubjectAndTime(String,LocalDateTime)
+- Duration getEventDuration(Event)
+- List<Event> getEventsOnDate(LocalDate)
+- List<Event> getEventsBetweenDates(LocalDate,LocalDate)
+- boolean isEventInDateRange(Event,LocalDate,LocalDate)
+- long calculateDaysDifference(LocalDate,LocalDate)
+- ZonedDateTime toZonedDateTime(LocalDateTime,TimezoneAwareCalendarModel)
+- LocalDateTime convertDateTimeWithOffset(LocalDateTime,TimezoneAwareCalendarModel,long)
+- void copyEventWithTimezoneConversion(Event,TimezoneAwareCalendarModel,LocalDate)
+- void copyEventWithOffsetAndTimezone(Event,TimezoneAwareCalendarModel,long)
+- void createCopiedEvent(Event,TimezoneAwareCalendarModel,LocalDateTime,LocalDateTime)
+- Event buildEventCopy(Event,LocalDateTime,LocalDateTime)
+- void checkIfCalendarSelected()
++ ZoneId getCurrentCalendarTimezone()
++ Set<Event> getEvents()
+}
+
+
+class calendar.view.CalendarViewImpl {
+- PrintStream out
++ void publish(String)
++ void close()
+}
+
+
+interface calendar.parser.QueryParser {
+~ ParserContext execute(String)
+}
+
+interface calendar.model.CalendarModel {
+~ void createEvent(Event)
+~ void createEvent(Event,String,String,String)
+~ String printEvents(String)
+~ String printEvents(String,String)
+~ String getUserStatus(String)
+~ void editSingleEvent(String,String,String,String,String)
+~ void editFutureEvents(String,String,String,String)
+~ void editSeriesEvents(String,String,String,String)
+}
+
+class calendar.parser.QueryParserTest {
+- QueryParser parser
++ void setUp()
++ void testCreateSingleEvent()
++ void testCreateSingleAllDayEvent()
++ void testCreateSeriesWithOccurrence()
++ void testCreateSeriesWithUntilDate()
++ void testEditSingleEvent()
++ void testEditSingleEventWithLongDescription()
++ void testExportCalendar()
++ void testExportCalendarAsIcal()
++ void testExportInvalidFilename()
++ void testExportFilenameWithSpaces()
++ void testShowStatus()
++ void testExit()
++ void testInvalidCommand()
++ void testIncompleteQuery()
++ void testInvalidDateFormat()
++ void testInvalidWeekdays()
++ void testMissingRequiredToken()
++ void testCaseInsensitiveCommands()
++ void testInvalidEditType()
++ void testEditEventWithInvalidProperty()
++ void testEditEventStartWithInvalidDateTime()
++ void testPrintInvalidTokenAfterPrint()
++ void testPrintEventsOn()
++ void testPrintInvalidTokenAfterPrintEvents()
++ void testPrintIncomplete()
++ void testInvalidTokenAfterExport()
++ void testExportFile()
++ void testCreateInvalidTokenAfterRepeats()
++ void testCreateInvalidTokenAfterFor()
++ void testCreateInvalidTokenAfterUntil()
++ void testCreateSeriesInvalidDateFormat()
++ void testCreateSeriesMissingTimes()
++ void testCreateSeriesExtraTokenAfterTimes()
++ void testCreateSeriesExtraTokenAfterUntilDate()
++ void testCreateSeriesExtraTokenAfterOnDate()
++ void testCreateEventInvalidTokenAfterSubject()
++ void testCreateEventEmptyQuotedSubject()
++ void testCreateEventMultiWordSubjectNoClosingQuote()
++ void testCreateEventInvalidDateTimeAfterFrom()
++ void testEditEventInvalidTokenAfterFromDateTime()
++ void testCreateEventInvalidDateTimeAfterTo()
++ void testCreateEventInvalidTokenAfterToDateTime()
++ void testEditEventInvalidTokenAfterToDateTime()
++ void testCreateEventInvalidTokenAfterOnDate()
++ void testCreateEventWithQuotedSubject()
++ void testEditEventEndWithInvalidDateTime()
++ void testEditEventStartWithPlainText()
++ void testEditEventExtraTokenAfterProperty()
++ void testEditEventsExtraTokenAfterProperty()
++ void testEditSeriesExtraTokenAfterProperty()
++ void testExportExtraTokenAfterFilename()
++ void testShowInvalidTokenAfterShow()
++ void testShowStatusInvalidToken()
++ void testExitExtraToken()
++ void testPrintEventsIncomplete()
++ void testEditEventStartWithValidDateTime()
++ void testEditEventEndWithValidDateTime()
++ void testCreateEventInvalidTokenAfterFromDate()
++ void testEmptyStringQuery()
++ void testPrintInvalidTokenErrorMessage()
++ void testPrintEventsInvalidTokenErrorMessage()
++ void testNonNumberForOccurrence()
++ void testLettersInsteadOfNumber()
++ void testMultipleInvalidTokens()
++ void testConsecutiveBadTokens()
++ void testExportErrorMessage()
++ void testExportIncomplete()
++ void testExportCalIncomplete()
++ void testShowIncomplete()
++ void testShowStatusIncomplete()
++ void testEditEventMissingEndDateTime()
++ void testEditEventWithEmptyEndDateTime()
++ void testErrorAfterCalendarName()
++ void testErrorAfterCalendar()
++ void testErrorAfterTimeZone()
++ void testCreateCalendar()
++ void testCopyEvent()
++ void testCopyEventsOnDate()
++ void testCopyEventsBetweenDates()
++ void testEditCalendarProperty()
++ void testEditCalendarName()
++ void testEditCalendarInvalidTokenAfterName()
++ void testUseCalendarInvalidTokenAfterName()
++ void testCopyInvalidTokenAfterTargetName()
++ void testUseCalendarIncomplete()
++ void testUseCalendarMissingName()
++ void testCreateCalendarExtraTokenAfterTimezone()
++ void testUseCalendarExtraTokenAfterName()
++ void testEditCalendarPropertyExtraToken()
++ void testCreateCalendarInvalidName()
++ void testEditCalendarInvalidProperty()
++ void testEditCalendarWithLocationProperty()
++ void testInvalidCopyKeywordCommand()
++ void testIncompleteCopyCommand1()
++ void testIncompleteCopyCommand2()
++ void testIncompleteCopyCommand3()
++ void testIncompleteCopyCommand4()
++ void testIncompleteCopyCommand5()
++ void testIncompleteCopyCommand6()
++ void testIncompleteCopyCommand7()
+}
+
+
+interface calendar.parser.querystates.QueryState {
+~ {static} QueryState ERROR
+~ QueryState acceptToken(String,ParserContext)
+~ boolean canEndQuery(QueryType)
+~ String getErrorMessage(ParserContext)
+~ QueryState updateContextAndGetNextState(String,ParserContext)
+~ QueryState expect(String,String,QueryState)
+~ QueryState expect(String,String,QueryState,QueryState)
+~ QueryState expect(boolean,QueryState)
+~ QueryState expect(boolean,QueryState,QueryState)
+~ boolean isDateTime(String)
+~ boolean isDate(String)
+~ boolean isWeekday(String)
+~ boolean isNumber(String)
+~ boolean isValidFilename(String)
+}
+
+
+enum calendar.parser.querystates.CommonState {
++  START
++  END
+}
+
+class calendar.model.CalendarModelEditEventTest {
++ {static} void tearDown()
++ void testEditSubject()
++ void testEditStart()
++ void testEditEnd()
++ void testEditDescription()
++ void testEditLocation()
++ void testEditStatus()
++ void testSingleEventEdit()
++ void testSingleEventInSeriesEdit()
++ void testEventsEdit()
++ void testSeriesEdit()
++ void testEditEventsDoesNotChangePastOrSingleEvents()
++ void testEditSeriesDoesNotChangeSingleEvents()
++ void testInvalidDateCausesException()
++ void testConflictingSingleEditCausesException1()
++ void testConflictingSingleEditCausesException2()
++ void testConflictingSingleEditCausesException3()
++ void testInvalidEditProperty()
++ void testConflictThrowsException()
++ void testEditStartTimeOfSeries()
++ void testEditStartTimeOfSingleEventInSeries()
++ void testEditStartTimeRemovesEmptySeries()
++ void testEditFutureEventsWithInvalidDateTime()
++ void testEditSeriesEventsWithInvalidDateTime()
++ void testEditNonExistentEvent()
++ void testEditSeriesNonExistentEvent()
++ void testEditEventsInFutureCreatesDuplicate()
++ void testEditFutureOfSingleEvent()
++ void testEditSeriesWithStartTimeChange()
++ void testEditSeriesEndCreatesDuplicate()
++ void testEditSeriesKeepsNonStartTimeChanges()
++ void testEditFutureEventsWithStartTimeInSeries()
++ void testEditNonStartPropertyDoesNotRemoveFromSeries()
++ void testEditSeriesCausesConflictWithSingleThrowsException()
+# String convertDateTimeToString(LocalDateTime)
+}
+
+class calendar.parser.ParserContext {
+- QueryType queryType
+- Map<SupportedParams,String> contextParams
+- QueryState lastParsedQueryState
+- String lastParsedToken
+- StringBuilder propertyBuilder
++ QueryType getQueryType()
++ void setQueryType(QueryType)
++ String getContextParam(SupportedParams)
++ void setContextParam(SupportedParams,String)
++ String getLastParsedToken()
++ void setLastParsedToken(String)
++ QueryState getLastParsedQueryState()
++ void setLastParsedQueryState(QueryState)
++ void initialisePropertyBuilder(String)
++ void appendPropertyWord(String)
++ void finaliseProperty(SupportedParams)
++ boolean isSubjectSet()
+}
+
+
+enum calendar.parser.SupportedParams {
++  WEEKDAYS
++  N_REPEATS
++  UNTIL
++  COPY_EVENT_TYPE
++  EDIT_EVENT_TYPE
++  EDIT_PROPERTY_KEY
++  EDIT_PROPERTY_VALUE
++  SUBJECT
++  FROM
++  ON
++  TO
++  COPY_TO
++  FILENAME
++  CALENDAR_NAME
++  TIMEZONE
+}
+
+enum calendar.parser.querystates.CopyQueryState {
++  COPY
++  EVENTS
++  COPY_ON
++  COPY_BETWEEN
++  COPY_FROM
++  AND
++  COPY_ON_DATE
++  COPY_TO
++ boolean canEndQuery(QueryType)
+- {static} String getErrorMessageForDateString(String)
+- {static} Function<String,Boolean> getTokenVerifier(ParserContext)
+}
+
+
+class calendar.controller.CalendarControllerTest {
+- CloseDetectingOutputStream outputStream
+- CloseDetectingInputReader inputReader
+- void setController(String)
++ void testControllerDoesNotOutputForModification()
++ void testControllerDoesNotOutputForBlankQuery()
++ void testControllerPrintsErrorWithoutExit()
++ void testControllerPublishesErrorForWrongQuery()
++ void testControllerOutputsForDataFetch()
++ void testControllerClosesDelegatesAfterRun()
+}
+
+
+class calendar.model.TimezoneAwareCalendarModelTest {
+- TimezoneAwareCalendarModelImpl model
++ void setUp()
++ {static} void tearDown()
++ void testConstructor()
++ void testGetName()
++ void testSetName()
++ void testGetTimezone()
++ void testSetTimezone()
++ void testInvalidArgumentsToConstructorThrowException()
++ void testInvalidSetNameThrowsException()
++ void testInvalidSetTimezoneThrowsException()
+}
+
+
+class calendar.export.IcsCalendarExporter {
+- ZoneId timezone
++ String export(Set<Event>,String)
+- void writeEventAsIcalEvent(FileWriter,Event)
+- {static} String escapeIcsText(String)
+}
+
+
+enum calendar.parser.QueryType {
++  CREATE
++  EDIT
++  PRINT
++  EXPORT
++  SHOW
++  COPY
++  USE
++  EXIT
++ {static} QueryType getForToken(String)
++ {abstract}String performQueryAction(MultipleCalendar,ParserContext)
+}
+
+
+class calendar.model.CalendarModelImpl {
+# Set<Event> calendarEvents
+# Map<String,List<Event>> eventSeries
+# {static} DateTimeFormatter DATE_FORMATTER
+# {static} DateTimeFormatter DATE_FORMATTER_HYPHEN
+# {static} DateTimeFormatter TIME_FORMATTER
+# {static} DateTimeFormatter TIME_FORMATTER_HYPHEN
+# {static} DateTimeFormatter DATE_TIME_FORMATTER
+# Map<Character,DayOfWeek> dayMap
++ void createEvent(Event)
++ void createEvent(Event,String,String,String)
+- String findSeriesId(Event)
+- void removeFromSeries(Event)
+- Event applyEdit(Event,String,String)
+- boolean isEventDuplicate(Event,Event)
+- Map<Boolean,List<Event>> partitionEventsByStartTime(List<Event>,LocalDateTime)
+- List<Event> editEvents(List<Event>,String,String)
+- void updateSeriesMappings(String,List<Event>,String,List<Event>,boolean)
+- void editFutureEventsHelper(String,LocalDateTime,String,String)
+- void editAllInSeries(String,String,String)
+- void handleSingleEventEdit(Event,String,String)
+- void handleFutureEventsEdit(Event,String,Event,String,String)
+- void handleSeriesEdit(Event,String,String,String)
+- List<DayOfWeek> parseWeekDays(String)
+- boolean shouldGenerateEvents(int,Integer,LocalDate,LocalDate)
+- Event createEventObjectForDate(Event,LocalDate)
+- List<Event> generateSeriesEvents(Event,String,String,String)
+- {static} String formatCsv(String)
+- void writeEventInRow(FileWriter,Event)
+# String exportAsCsv(String)
+- String formatEvents(List<Event>)
++ String printEvents(String,String)
++ String printEvents(String)
++ String getUserStatus(String)
+- void editEvent(Event,String,String)
++ void editSingleEvent(String,String,String,String,String)
++ void editFutureEvents(String,String,String,String)
++ void editSeriesEvents(String,String,String,String)
+- LocalDateTime parse(String)
+- List<Event> findEventBySubjectAndStart(String,LocalDateTime)
+- Event findEventBySubjectAndStartEnd(String,LocalDateTime,LocalDateTime)
+}
+
+
+class calendar.model.CalendarModelCreateEventTest {
+- CalendarModel calendarModel
++ void setUp()
++ void testConstructor()
++ void testCreateEvent()
++ void testMultipleCreateEvents()
++ void testSameEventCreationThrowsException()
++ void testEventWithSameSubjectAndDurationThrowsException()
++ void testOverlappingEventsCreation()
++ void testInvalidArguments()
++ void testCreateEventSeriesWithnOccurrences()
++ void testCreateEventSeriesUntilaDate()
++ void testCreateInvalidRepeatsOnThrowException()
++ void testCreateInvalidOccurrencesThrowsException()
++ void testCreateInvalidUntilThrowsException()
++ void testOnlyOccurrenceOrUntilShouldBeGiven()
++ void testBothOccurrenceAndUntilShouldNotBeGiven()
++ void testEventShouldNotBeNullInSeries()
++ void testSingleAndSeriesEventsCreation()
++ void testCreateThrowsExceptionIfConflictWithSeries()
++ void testCreateThrowsExceptionIfConflictWithSingleEvent()
++ void testMultiDayRepeatingEventsNotAllowed()
++ void testSeriesNotCreatedWhenUntilIsBefore()
+- void checkAllEvents(String,String,String)
+}
+
+
+class calendar.controller.CalendarControllerImpl {
+- MultipleCalendar calendarModel
+- CalendarView calendarView
+- QueryParser queryParser
+- Scanner scanner
++ void run()
+- void closeDelegates()
+- String handleExport(String)
+}
+
+
+class calendar.model.Event {
+- String subject
+- LocalDateTime startDateTime
+- LocalDateTime endDateTime
+- String description
+- String location
+- String status
++ boolean isAllDayEvent()
++ String getSubject()
++ LocalDateTime getStartDateTime()
++ LocalDateTime getEndDateTime()
++ String getDescription()
++ String getLocation()
++ String getStatus()
++ String toString()
++ boolean equals(Object)
++ int hashCode()
+}
+
+
+class calendar.model.Event$EventBuilder {
+~ String subject
+~ String startDateTime
+~ String endDateTime
+~ String description
+~ String location
+~ String status
+~ LocalDateTime parsedStartDateTime
+~ LocalDateTime parsedEndDateTime
++ EventBuilder description(String)
++ EventBuilder location(String)
++ EventBuilder status(String)
+- LocalDate parseDateString(String)
+- LocalDateTime parseDateTimeString(String)
++ Event build()
+}
+
+
+class calendar.model.MultipleCalendarTest {
+- MultipleCalendar multipleCalendar
+- MultipleCalendar eventsFilledMultipleCalendar
++ void setUp()
++ void setupEventsFilledMultipleCalendar()
++ void testCreateCalendar()
++ void testCreateCalendarWithInvalidInput()
++ void testEditCalendarName()
++ void testEditThrowsExceptionForInvalidProperty()
++ void testUseThrowsExceptionWhenCalendarNotPresent()
++ void testUseThrowsExceptionWhenCalendarIsEmpty()
++ void testUseChoosesCorrectCalendar()
++ void testCopyEvent()
++ void testCopyEventsOnDate()
++ void testCopyEventsBetweenDates()
++ void testUseInvalidCalendarThrowsException()
++ void testOperationsWithoutCalendarSelectThrowException()
++ void testRenamingToExistingNameThrowsException()
+}
+
+
+class calendar.CalendarApplicationTest {
+- MultipleCalendar model
+- ByteArrayOutputStream outputStream
+- CalendarView view
++ void setUp()
++ {static} void tearDown()
+- String withDefaultCalendar(String)
++ void testCreateAndPrintEvent()
++ void testCreateEditAndPrint()
++ void testRecurringEventAndStatus()
++ void testCreateAndExportEvent()
++ void testCreateAndEditSeriesEvent()
++ void testEditFutureEvents()
++ void testExportWithInvalidPath()
++ void testExitCommand()
++ void testUseCalendarCommand()
++ void testEditCalendarCommand()
++ void testCopyEventCommand()
++ void testCopyEventsOnDateCommand()
++ void testCopyEventsBetweenDatesCommand()
+}
+
+
+class calendar.model.TimezoneAwareCalendarModelImpl {
+- String name
+- ZoneId timezone
++ String getName()
++ void setName(String)
++ ZoneId getTimezone()
++ void setTimezone(String)
++ Set<Event> getEvents()
+- void setTimezoneInternal(String)
+- void convertAllEventTimezones(ZoneId,ZoneId)
+- String exportAsIcs(String)
+- void writeEventInIcalFormat(FileWriter,Event)
+- {static} String escapeIcsText(String)
+}
+
+
+class calendar.parser.querystates.QueryStateTest {
++ void testErrorState()
++ void testStartState()
++ void testEditState()
++ void testFromDateTimeState()
++ void testEditEventState()
++ void testToDateTimeState()
++ void testRandomStates()
++ void testErrorMessagesNotEmpty()
+}
+
+abstract class calendar.model.CalendarModelTestsSetup {
+# CalendarModel calendarModel
+# List<Event> events
++ void setUp()
+# void setupEventsInModel()
+}
+
+
+enum calendar.parser.querystates.CalendarPropertiesState {
++  CALENDAR
++  ARG_NAME
++  CALENDAR_NAME
++  ARG_TIMEZONE
++  CALENDAR_PROPERTY
++ boolean canEndQuery(QueryType)
+}
+
+
+class calendar.export.CsvCalendarExporter {
+- {static} DateTimeFormatter DATE_FORMATTER
+- {static} DateTimeFormatter TIME_FORMATTER
++ String export(Set<Event>,String)
+- void writeEventRow(FileWriter,Event)
+- {static} String formatCsv(String)
+}
+
+
+class calendar.parser.QueryTypeTest {
++ void testExitDoesNotReturnString()
++ void testCorrectTypeReturnedForToken()
++ void testCorrectTypeReturnedForNewTokens()
+}
+
+enum calendar.parser.querystates.PrintQueryState {
++  PRINT
++  PRINT_EVENTS
++ boolean canEndQuery(QueryType)
+}
+
+
+class calendar.model.CalendarMiscellaneousEventTest {
++ {static} void tearDown()
++ void testAvailableForNoEvent()
++ void testShowStatusAsBusyForSingleEvent()
++ void testShowStatusAsBusyForSeriesEvent()
++ void testAvailableBefore8ForAllDayEvent()
++ void testAvailableAfter5ForAllDayEvent()
++ void testBusyBetween8To5ForAllDayEvent()
+}
+
+enum calendar.parser.querystates.EditQueryState {
++  EDIT
++  EDIT_EVENT
++  WITH
++  PROPERTY
+- boolean canBeFinal
++ boolean canEndQuery(QueryType)
+}
+
+
+class calendar.helper.CloseDetectingInputReader {
+- boolean closed
++ void close()
++ boolean isClosed()
+}
+
+
+class calendar.parser.IncorrectQueryException {
+}
+interface calendar.view.CalendarView {
+~ void publish(String)
+}
+
+enum calendar.parser.querystates.EventPropertiesState {
++  EVENT
++  SUBJECT
++  DOUBLE_QUOTE
++  SUBJECT_WORD
++  FROM
++  ON
++  FROM_DATETIME
++  TO
++  TO_DATETIME
++  ON_DATE
+- List<QueryType> allowedToEndFor
++ boolean canEndQuery(QueryType)
+}
+
+
+
+
+java.io.ByteArrayOutputStream <|-- calendar.helper.CloseDetectingOutputStream
+calendar.parser.QueryParser <|.. calendar.parser.QueryParserImpl
+calendar.model.CalendarModel <|-- calendar.model.TimezoneAwareCalendarModel
+calendar.model.CalendarModelTestsSetup <|-- calendar.model.CalendarModelPrintEventTest
+calendar.model.MultipleCalendar <|.. calendar.model.MultipleCalendarImpl
+calendar.view.CalendarView <|.. calendar.view.CalendarViewImpl
+calendar.model.CalendarModelTestsSetup <|-- calendar.model.CalendarModelEditEventTest
+calendar.model.CalendarMiscellaneousEventTest <|-- calendar.model.TimezoneAwareCalendarModelTest
+calendar.export.CalendarExporter <|.. calendar.export.IcsCalendarExporter
+calendar.model.CalendarModel <|.. calendar.model.CalendarModelImpl
+calendar.controller.CalendarController <|.. calendar.controller.CalendarControllerImpl
+calendar.model.Event +.. calendar.model.Event$EventBuilder
+calendar.model.TimezoneAwareCalendarModel <|.. calendar.model.TimezoneAwareCalendarModelImpl
+calendar.model.CalendarModelImpl <|-- calendar.model.TimezoneAwareCalendarModelImpl
+calendar.export.CalendarExporter <|.. calendar.export.CsvCalendarExporter
+calendar.model.CalendarModelTestsSetup <|-- calendar.model.CalendarMiscellaneousEventTest
+java.io.StringReader <|-- calendar.helper.CloseDetectingInputReader
+calendar.parser.RuntimeException <|-- calendar.parser.IncorrectQueryException
+java.io.Closeable <|-- calendar.view.CalendarView
+@enduml

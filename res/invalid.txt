@@ -1,0 +1,44 @@
+create calendar calendar1
+create calendar --name calendar1
+create calendar --timezone Asia/Kolkata
+copy events on 2025-05-06 to calendar1
+copy event "Meeting 1" on 20020232049u20384
+create event
+edit event
+create event "Meeting 1" on 2025-12-05T05::00
+create event "Meeting 1" from 2025-12-01 to 2025-12-02
+create event "Meeting
+edit event randomproperty "Meeting 1" from 2025-06-05T12::00 with otherrandomproperty
+export callllll filename.csv
+unknowncommand
+create event "Meeting 1" from 2025-12-05T05::00 to 2025-12-05T05::30 with
+create event repeats MT
+noexit
+show status from 2025-12-05T00::00
+show status on
+create event from 2025-12-01T01::00 to 2025-12-02T01::00 repeats MTWU for 100 times
+create event from 2025-12-03T01::00 to 2025-12-02T01::00
+
+
+
+- yoga starting on 2025-11-22 at 9:00 AM, ending on 2025-11-22 at 12:00 PM
+- yoga starting on 2025-11-23 at 9:00 AM, ending on 2025-11-23 at 12:00 PM
+- yoga starting on 2025-11-24 at 10:00 AM, ending on 2025-11-24 at 12:00 PM
+- yoga starting on 2025-11-24 at 10:00 AM, ending on 2025-11-25 at 12:00 PM
+- yoga starting on 2025-11-24 at 10:00 AM, ending on 2025-11-30 at 12:00 PM
+- yoga starting on 2025-11-24 at 10:00 AM, ending on 2025-11-26 at 12:00 PM
+- yoga starting on 2025-11-24 at 10:00 AM, ending on 2025-11-27 at 12:00 PM
+- yoga starting on 2025-11-24 at 10:00 AM, ending on 2025-12-01 at 12:00 PM
+- yoga starting on 2025-11-24 at 10:00 AM, ending on 2025-11-28 at 12:00 PM
+- yoga starting on 2025-11-24 at 10:00 AM, ending on 2025-11-29 at 12:00 PM
+
+- yoga starting on 2025-11-22 at 9:00 AM, ending on 2025-11-22 at 12:00 PM
+- yoga starting on 2025-11-23 at 9:00 AM, ending on 2025-11-23 at 12:00 PM
+- yoga starting on 2025-11-24 at 10:00 AM, ending on 2025-11-24 at 12:00 PM
+- yoga starting on 2025-11-25 at 10:00 AM, ending on 2025-11-25 at 12:00 PM
+- yoga starting on 2025-11-26 at 10:00 AM, ending on 2025-11-30 at 12:00 PM
+- yoga starting on 2025-11-27 at 10:00 AM, ending on 2025-11-26 at 12:00 PM
+- yoga starting on 2025-11-28 at 10:00 AM, ending on 2025-11-27 at 12:00 PM
+- yoga starting on 2025-11-29 at 10:00 AM, ending on 2025-12-01 at 12:00 PM
+- yoga starting on 2025-11-30 at 10:00 AM, ending on 2025-11-28 at 12:00 PM
+- yoga starting on 2025-11-31 at 10:00 AM, ending on 2025-11-29 at 12:00 PM

@@ -1,0 +1,19 @@
+create calendar --name calendar1 --timezone America/New_York
+create calendar --name calendar2 --timezone Asia/Kolkata
+use calendar --name calendar1
+create event "Meeting 1" on 2024-05-06
+create event Lecture from 2025-12-02T14::00 to 2025-12-02T15::30
+create event "Meeting 2" from 2025-12-01T12::00 to 2025-12-01T13::00 repeats MTW for 10 times
+edit event location Lecture from 2025-12-02T14::00 to 2025-12-02T15::30 with online
+edit event description Lecture from 2025-12-02T14::00 to 2025-12-02T15::30 with "Lecture on PDP"
+print events on 2024-05-06
+print events from 2025-12-01T00::00 to 2025-12-05T23::59
+export cal samplefile.csv
+export cal samplefile.ical
+show status on 2025-12-01T05::00
+show status on 2025-12-01T12::30
+copy event "Meeting 1" on 2024-05-06T08::00 --target calendar2 to 2025-05-06T09::00
+copy events on 2024-05-06 --target calendar2 to 2025-05-06
+use calendar --name calendar2
+print events from 2025-05-04T00::00 to 2025-05-08T23::59
+exit
